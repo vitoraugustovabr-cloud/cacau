@@ -1,0 +1,128 @@
+import React from "react";
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { BadgeCheck, Clock, ShieldCheck, Truck, ShoppingCart } from "lucide-react";
+import { motion } from "framer-motion";
+
+export default function LandingPageCacauShow() {
+  return (
+    <div className="min-h-screen bg-gradient-to-b from-amber-50 to-yellow-100 text-gray-800">
+      {/* HERO */}
+      <section className="grid md:grid-cols-2 gap-10 items-center p-8 md:p-16 max-w-6xl mx-auto">
+        <motion.div
+          initial={{ opacity: 0, x: -40 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.6 }}
+        >
+          <h1 className="text-4xl md:text-5xl font-extrabold mb-6 leading-tight">
+            🍫 Festival de Chocolate com até 50% OFF
+          </h1>
+          <p className="text-lg mb-6">
+            Só essa semana! Aproveite descontos exclusivos nos chocolates mais amados do Brasil.
+            Estoque limitado.
+          </p>
+
+          <div className="flex items-center gap-4 mb-6">
+            <Clock className="text-red-600" />
+            <span className="font-semibold text-red-600">Promoção por tempo limitado</span>
+          </div>
+
+          <Button className="rounded-2xl shadow-xl text-lg px-10 py-6 w-full md:w-auto">
+            <ShoppingCart className="mr-2" /> Quero Aproveitar Agora
+          </Button>
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, x: 40 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.6 }}
+          className="bg-white rounded-2xl shadow-2xl p-8"
+        >
+          <h2 className="text-2xl font-bold mb-4">🔥 Oferta Especial</h2>
+          <p className="line-through text-gray-400">De R$ 79,90</p>
+          <p className="text-4xl font-extrabold text-red-600 mb-4">Por R$ 49,90</p>
+          <ul className="mb-6 space-y-2 text-sm">
+            <li className="flex items-center gap-2"><BadgeCheck size={16} /> Caixa premium sortida</li>
+            <li className="flex items-center gap-2"><BadgeCheck size={16} /> Embalagem para presente</li>
+            <li className="flex items-center gap-2"><BadgeCheck size={16} /> Garantia de satisfação</li>
+          </ul>
+          <Button className="rounded-2xl w-full shadow-lg">Comprar Agora</Button>
+        </motion.div>
+      </section>
+
+      {/* BENEFÍCIOS */}
+      <section className="bg-white py-16">
+        <div className="max-w-6xl mx-auto grid md:grid-cols-3 gap-8 px-8">
+          <Card className="rounded-2xl shadow-lg text-center p-6">
+            <CardContent>
+              <Truck className="mx-auto mb-4" size={36} />
+              <h3 className="font-bold text-lg mb-2">Entrega Rápida</h3>
+              <p className="text-sm">Receba no conforto da sua casa com agilidade.</p>
+            </CardContent>
+          </Card>
+
+          <Card className="rounded-2xl shadow-lg text-center p-6">
+            <CardContent>
+              <ShieldCheck className="mx-auto mb-4" size={36} />
+              <h3 className="font-bold text-lg mb-2">Compra Segura</h3>
+              <p className="text-sm">Pagamento 100% protegido e seguro.</p>
+            </CardContent>
+          </Card>
+
+          <Card className="rounded-2xl shadow-lg text-center p-6">
+            <CardContent>
+              <BadgeCheck className="mx-auto mb-4" size={36} />
+              <h3 className="font-bold text-lg mb-2">Qualidade Garantida</h3>
+              <p className="text-sm">Chocolates selecionados com padrão premium.</p>
+            </CardContent>
+          </Card>
+        </div>
+      </section>
+
+      {/* CAPTURA DE LEADS */}
+      <section className="py-16 bg-amber-100">
+        <div className="max-w-3xl mx-auto text-center px-6">
+          <h2 className="text-3xl font-bold mb-4">Ganhe 10% OFF Extra 🎁</h2>
+          <p className="mb-6">Cadastre seu e-mail e receba um cupom exclusivo.</p>
+          <div className="flex flex-col md:flex-row gap-4">
+            <Input placeholder="Digite seu melhor e-mail" className="rounded-2xl" />
+            <Button className="rounded-2xl shadow-md">Quero Meu Cupom</Button>
+          </div>
+        </div>
+      </section>
+
+      {/* PROVA SOCIAL */}
+      <section className="py-16 bg-white">
+        <div className="max-w-5xl mx-auto text-center px-8">
+          <h2 className="text-3xl font-bold mb-10">O que nossos clientes dizem</h2>
+          <div className="grid md:grid-cols-3 gap-6">
+            {["Produto incrível e entrega super rápida!",
+              "Comprei para presente e foi um sucesso!",
+              "Qualidade excelente, recomendo demais!"]
+              .map((depoimento, index) => (
+                <Card key={index} className="rounded-2xl shadow-lg p-6">
+                  <CardContent>
+                    <p className="text-sm">“{depoimento}”</p>
+                  </CardContent>
+                </Card>
+              ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA FINAL */}
+      <section className="py-16 bg-red-600 text-white text-center">
+        <h2 className="text-3xl font-bold mb-4">Não perca essa oportunidade!</h2>
+        <p className="mb-6">Garanta agora antes que acabe o estoque.</p>
+        <Button className="rounded-2xl bg-white text-red-600 font-bold px-10 py-6 shadow-xl">
+          Comprar com Desconto
+        </Button>
+      </section>
+
+      <footer className="text-center text-xs py-6 bg-gray-100">
+        © 2026 Promoção válida enquanto durarem os estoques.
+      </footer>
+    </div>
+  );
+}
